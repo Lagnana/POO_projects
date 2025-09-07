@@ -1,0 +1,73 @@
+#!/usr/bin/python3
+
+#-------------------------------------------------------------------------------------------------#
+                              #---PENDU---#
+#-------------------------------------------------------------------------------------------------#
+# Importation de modules
+from Fonctions import *
+from Donnees import *
+
+
+def main():
+
+    scores = load_score() # recupre le score
+    user_name = recuper_name_user() # recupre le nom d'utilisateur
+
+    if user_name not in  scores.keys(): # Si le nom n'a pas de score:
+        scores[user_name] = 0  # on initialise son score 0
+
+    continue_partie = "o" # on initialise la partie par oui (o)
+
+    while continue_partie != "n": # Tant que la partie continue 
+        print(user_name, ":",  scores[user_name]) # affiche le score
+        mot_a_trouver = recuper_mot() # recupere le mot a trouver dans la liste de mot
+        lettres_trouvees = [] # initialise lettres trouvees par une liste vide
+        mot_trouve = recuper_mot_masque(mot_a_trouver, lettres_trouvees) # recupere le mot masque qui est le mot trouve
+        nbre_chance = 8 # nombre de chance affectee a nombre de coups
+
+        while mot_a_trouver != mot_trouve and nbre_chance > 0 : # Tant que le mot a trouver est different de mot trouve et le nombre de chance est superieur a 0:
+            print(f"le mot a trouve est {mot_trouve} avec {nbre_chance} chances")
+            lettre = recuper_lettres() # recupere la lettre
+
+            if lettre in lettres_trouvees: # Si la lettre est dans lettres trouvees
+                print("Vous avez deja choisi cette lettre")
+            elif lettre in mot_a_trouver : # Sinon si la lettre est dans mot choisi
+                print(lettres_trouvees.append(lettre)) # on incremente lettre dans lettres trouvees
+                print("Bien joue.")
+            else: # Sinon
+                nbre_chance -= 1 # on decremente de 1 le nombre de chance
+                print("Non!, cette lettre ne se trouve pas dans le mot.")
+
+            mot_trouve = recuper_mot_masque(mot_a_trouver, lettres_trouvees) # affiche les lettres trouvees
+
+        if mot_a_trouver == mot_trouve: # Si on a trouve le mot, on felicite l'utilisateur
+            print(f"Felicitation, vous avez trouvez le mot {mot_a_trouver}.")
+            
+        else: # Sinon il a perdu
+            print("PENDU!, vous avez perdu")
+
+        scores[user_name] += nbre_chance # on restaure le score
+
+        continue_partie = input("Souhaitez-vous continuer la partie, (o/n)") # L'utilisateur decide s'il veut continuer ou pas 
+        continue_partie.lower() # mettre en minuscule
+
+    print("La partie est finie")
+    dump_score(scores) # Enregistre le score
+    print("{0}, vous avez termine la partie avec {1} points(s) ".format(user_name, scores[user_name]))
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+if __name__ == "__main__":
+  main()
